@@ -21,8 +21,6 @@
   "cloudfunctionRoot": "cloud/",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
 
-  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
-
   "condition": {
     "search": {
       "list": []
@@ -39,9 +37,6 @@
     "gamePlugin": {
       "list": []
     },
-    "miniprogram": {
-      "list": []
-    }
     "miniprogram": {
       "list": []
     }
