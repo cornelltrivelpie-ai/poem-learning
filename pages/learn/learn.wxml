@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="header">
+    <text class="title">选择一首诗开始学习</text>
+  </view>
+  
+  <scroll-view scroll-y class="poem-list">
+    <view class="poem-item" wx:for="{{item}} in poems" wx:key="id" bindtap="startLearn" data-id="{{item.id}}">
+      <view class="poem-info">
+        <text class="poem-title">{{item.title}}</text>
+        <text class="poem-author">{{item.author}} · {{item.dynasty}}</text>
+      </view>
+      <view class="poem-preview">
+        <text class="preview-line">{{item.content[0]}}</text>
+        <text class="preview-line" wx:if="{{item.content[1]}}">{{item.content[1]}}</text>
+      </view>
+      <text class="learned-tag" wx:if="{{learnedIds.includes(item.id)}}">已学习</text>
+    </view>
+  </scroll-view>
+</view>
