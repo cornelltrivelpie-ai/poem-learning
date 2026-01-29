@@ -64,5 +64,12 @@ Page({
         icon: 'none'
       });
     }
+  },
+
+  goToDetail(e) {
+    const id = e.currentTarget.dataset.id;
+    wx.navigateTo({
+      url: `/pages/detail/detail?id=${id}`
+    });
   }
 });

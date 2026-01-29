@@ -1,0 +1,93 @@
+.container {
+  padding: 20rpx;
+}
+
+.header {
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  text-align: center;
+}
+
+.poem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.poem-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.poem-info {
+  flex: 1;
+  padding-right: 20rpx;
+}
+
+.poem-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.poem-meta {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.poem-grade {
+  font-size: 22rpx;
+  color: #4a90e2;
+  background-color: #e8f4ff;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  margin-left: 10rpx;
+}
+
+.btn-learn {
+  background-color: #52c41a;
+  color: #fff;
+  border: none;
+  border-radius: 8rpx;
+  padding: 16rpx 32rpx;
+  font-size: 28rpx;
+  white-space: nowrap;
+}
+
+.btn-learn:active {
+  opacity: 0.8;
+}
+
+.btn-learning {
+  background-color: #d9d9d9;
+  color: #999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}

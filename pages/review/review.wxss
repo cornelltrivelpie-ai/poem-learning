@@ -1,0 +1,85 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  text-align: center;
+}
+
+.poem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.poem-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.poem-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+}
+
+.poem-header {
+  margin-bottom: 16rpx;
+  padding-left: 12rpx;
+}
+
+.poem-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.poem-author {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.review-info {
+  font-size: 24rpx;
+  color: #4a90e2;
+  background-color: #e8f4ff;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  display: inline-block;
+  margin-left: 12rpx;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}

@@ -1,29 +1,25 @@
 <view class="container">
-  <view class="header">
-    <text class="title">今日任务</text>
-    <text class="date">{{today}}</text>
+  <view class="today-header">
+    <text class="today-title">今日任务</text>
+    <text class="today-date">{{today}}</text>
   </view>
-  
-  <view class="poem-section" wx:if="{{todayPoems.length > 0}}">
-    <view class="poem-card" wx:for="{{item}} in todayPoems" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+
+  <view class="poem-list" wx:if="{{todayPoems.length > 0}}">
+    <view class="poem-card" wx:for="{{todayPoems}}" wx:key="id" data-id="{{item.id}}" bindtap="goToDetail">
       <view class="poem-header">
         <text class="poem-title">{{item.title}}</text>
         <text class="poem-author">{{item.author}} · {{item.dynasty}}</text>
       </view>
-      <view class="poem-type">
-        <text wx:if="{{item.type === 'new'}}">新学</text>
-        <text wx:elif="{{item.type === 'review'}}">第{{item.reviewCount + 1}}次复习</text>
+      <text class="poem-preview">{{item.content.join('')}}</text>
+      <view class="action-row">
+        <text class="review-info">第{{item.reviewCount + 1}}次复习</text>
+        <button class="btn-complete" catchtap="completePoem" data-id="{{item.id}}">完成</button>
       </view>
-      <view class="poem-content">
-        <text class="poem-line" wx:for="{{line}} in item.content" wx:key="index">{{line}}</text>
-      </view>
-      <button class="btn-complete" bindtap="completePoem" data-id="{{item.id}}">
-        完成
-      </button>
     </view>
   </view>
-  
-  <view class="empty" wx:if="{{todayPoems.length === 0}}">
-    <text class="empty-text">今天没有需要背诵或复习的诗</text>
+
+  <view class="empty-state" wx:if="{{todayPoems.length === 0}}">
+    <text class="empty-icon">📚</text>
+    <text class="empty-text">今天没有需要复习的诗\n可以去「学习」页面开始学习新诗</text>
   </view>
 </view>

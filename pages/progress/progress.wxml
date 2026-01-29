@@ -2,7 +2,7 @@
   <view class="header">
     <text class="title">学习进度</text>
   </view>
-  
+
   <view class="stats">
     <view class="stat-item">
       <text class="stat-label">已学习</text>
@@ -10,17 +10,22 @@
     </view>
     <view class="stat-item">
       <text class="stat-label">待学习</text>
-      <text class="stat-value">{{75 - learnedCount}}首</text>
+      <text class="stat-value">{{15 - learnedCount}}首</text>
     </view>
   </view>
-  
-  <view class="progress-section">
+
+  <view class="progress-section" wx:if="{{records.length > 0}}">
     <text class="section-title">学习记录</text>
     <scroll-view scroll-y class="record-list">
-      <view class="record-item" wx:for="{{item}} in records" wx:key="id">
+      <view class="record-item" wx:for="{{records}}" wx:key="id">
         <text class="record-title">{{item.title}}</text>
         <text class="record-date">{{item.dateStr}}</text>
       </view>
     </scroll-view>
+  </view>
+
+  <view class="empty-state" wx:if="{{records.length === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">还没有学习记录\n去「学习」页面开始吧</text>
   </view>
 </view>
