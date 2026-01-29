@@ -1,5 +1,5 @@
-const poems = require('../../../data/poems.js');
-const { getOpenid, getLearningRecords, saveLearningRecord } = require('../../../utils/storage.js');
+const poems = require('../../data/poems.js');
+const { getOpenid, getLearningRecords, saveLearningRecord } = require('../../utils/storage.js');
 
 Page({
   data: {
@@ -12,7 +12,7 @@ Page({
     this.getLearnedIds();
   },
 
-  async getLearnedIds() {
+  getLearnedIds() {
     try {
       const openid = getOpenid();
       if (!openid) {
@@ -29,42 +29,22 @@ Page({
   },
 
   async startLearn(e) {
-    const openid = getOpenid();
-    const id = e.currentTarget.dataset.id;
+    const id = parseInt(e.currentTarget.dataset.id);
+    const learnedIds = this.data.learnedIds;
 
-    if (!openid) {
+    if (learnedIds.includes(id)) {
       wx.showToast({
-        title: '请先登录',
+        title: '这首诗已经在学习中',
         icon: 'none'
       });
       return;
     }
 
     try {
-      const db = wx.cloud.database();
-
-      const existRes = await db.collection('learning_records')
-        .where({
-          _openid: openid,
-          poemId: id
-        })
-        .get();
-
-      if (existRes.data.length > 0) {
-        wx.showToast({
-          title: '这首诗已经在学习了',
-          icon: 'none'
-        });
-        return;
-      }
-
-      await db.collection('learning_records').add({
-        _openid: openid,
+      await saveLearningRecord({
         poemId: id,
-        lastReviewTime: db.serverDate(),
-        nextReviewIndex: 0,
-        reviewCount: 1,
-        createTime: db.serverDate()
+        reviewCount: 0,
+        nextReviewIndex: 0
       });
 
       wx.showToast({
@@ -72,9 +52,11 @@ Page({
         icon: 'success'
       });
 
-      wx.navigateTo({
-        url: `/pages/detail/detail?id=${id}`
-      });
+      setTimeout(() => {
+        wx.navigateTo({
+          url: `/pages/detail/detail?id=${id}`
+        });
+      }, 1000);
     } catch (err) {
       console.error('开始学习失败', err);
       wx.showToast({

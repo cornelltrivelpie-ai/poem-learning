@@ -1,27 +1,25 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/detail/detail",
     "pages/learn/learn",
-    "pages/review/review",
     "pages/progress/progress",
-    "pages/detail/detail"
+    "pages/review/review"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#4A90E2",
-    "navigationBarTitleText": "古诗记忆",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#F5F5F5"
+    "navigationBarBackgroundColor": "#4a90e2",
+    "navigationBarTitleText": "古诗背诵",
+    "navigationBarTextStyle": "white"
   },
   "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#4A90E2",
-    "backgroundColor": "#FFFFFF",
-    "borderStyle": "black",
+    "color": "#999",
+    "selectedColor": "#4a90e2",
+    "backgroundColor": "#fff",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页"
+        "text": "今日"
       },
       {
         "pagePath": "pages/learn/learn",
@@ -37,6 +35,5 @@
       }
     ]
   },
-  "cloud": true,
   "sitemapLocation": "sitemap.json"
 }

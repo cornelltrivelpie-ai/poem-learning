@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="poem-detail">
+    <view class="poem-header">
+      <text class="poem-title">{{poem.title}}</text>
+      <text class="poem-meta">{{poem.author}} · {{poem.dynasty}}</text>
+    </view>
+
+    <view class="poem-content">
+      <text class="poem-line" wx:for="{{item}} in poem.content" wx:key="index">{{item}}</text>
+    </view>
+
+    <view class="poem-section">
+      <text class="section-title">译文</text>
+      <text class="section-text">{{poem.translation}}</text>
+    </view>
+
+    <view class="poem-section" wx:if="{{poem.notes}}">
+      <text class="section-title">注释</text>
+      <text class="section-text">{{poem.notes}}</text>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn-review" bindtap="review">复习</button>
+  </view>
+</view>
